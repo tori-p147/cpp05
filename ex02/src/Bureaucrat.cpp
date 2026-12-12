@@ -1,8 +1,9 @@
 #include "Bureaucrat.hpp"
 #include "AForm.hpp"
 
-Bureaucrat::Bureaucrat(int grade) : _name("Nikolay"), _grade(grade)
+Bureaucrat::Bureaucrat(int grade) : _name("Nikolay")
 {
+	_grade = grade;
 }
 
 Bureaucrat::GradeTooHighException::GradeTooHighException(const std::string &msg)

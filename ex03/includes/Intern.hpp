@@ -4,6 +4,7 @@
 #include <iostream>
 #include <string>
 
+
 class AForm;
 
 class Intern {

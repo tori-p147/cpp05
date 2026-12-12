@@ -4,8 +4,6 @@
 #include "RobotomyRequestForm.hpp"
 #include "ShrubberyCreationForm.hpp"
 
-enum Type;
-
 Intern::Intern()
 {
 }
@@ -29,5 +27,5 @@ AForm *Intern::makeForm(std::string formName,
 	default:
 		break ;
 	}
-	return nullptr;
+	return NULL;
 }
