@@ -14,18 +14,19 @@ Intern::~Intern()
 
 AForm *Intern::makeForm(std::string formName,
 	std::string target) {
-	Type t = getTypeFromString(formName);
-	std::cout << "Intern creates " + formName << std::endl;
+	AForm::Type t = getTypeFromString(formName);
+	if (t != AForm::NOT_EXIST)
+		std::cout << "Intern creates " + formName << std::endl;
 	switch (t)
 	{
-	case PPF:
+	case AForm::PPF:
 		return new PresidentialPardonForm(target);
-	case RRF:
+	case AForm::RRF:
 		return new RobotomyRequestForm(target);
-	case SCF:
+	case AForm::SCF:
 		return new ShrubberyCreationForm(target);
 	default:
-		break ;
+		std::cout << "Intern crying... Form name does not exist: " + formName << std::endl;
 	}
 	return NULL;
 }

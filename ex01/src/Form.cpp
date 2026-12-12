@@ -58,7 +58,7 @@ void Form::beSigned(Bureaucrat &b)
 		_isSigned = true;
 		std::cout << this->getName() << " signed " << this->getName() << std::endl;
 	}
-	else if (b.getGrade() > _gradeRequiredToSign)
+	else
 		throw GradeTooLowException("Grade too low");
 }
 

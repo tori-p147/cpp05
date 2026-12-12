@@ -1,8 +1,12 @@
 #include "Bureaucrat.hpp"
 #include "Form.hpp"
 
-Bureaucrat::Bureaucrat() : _name("Nikolay")
+Bureaucrat::Bureaucrat(int grade) : _name("Nikolay"), _grade(grade)
 {
+	if (this->_grade < 1)
+		throw GradeTooHighException("Grade too high");
+	else if (this->_grade > 150)
+		throw GradeTooLowException("Grade too low");
 }
 
 Bureaucrat::GradeTooHighException::GradeTooHighException(const std::string &msg)
@@ -28,11 +32,6 @@ Bureaucrat::GradeTooLowException::~GradeTooLowException() throw()
 Bureaucrat::~Bureaucrat()
 {
 
-}
-
-void Bureaucrat::setGrade(int grade)
-{
-	_grade = grade;
 }
 
 int Bureaucrat::getGrade() const

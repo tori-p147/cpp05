@@ -2,30 +2,39 @@
 
 int	main(void)
 {
-	Bureaucrat *lowGrade = new Bureaucrat();
-	lowGrade->setGrade(150);
+	try {
+		new Bureaucrat(151);
+	} catch (std::exception &e) {
+		std::cout << e.what() << std::endl;
+	}
 
+	Bureaucrat *lowGradeIncrementError = new Bureaucrat(150);
 	try
 	{
-		lowGrade->incrementGrade();
+		lowGradeIncrementError->incrementGrade();
 	}
 	catch (std::exception &e)
 	{
 		std::cout << e.what() << std::endl;
 	}
-	delete(lowGrade);
+	delete(lowGradeIncrementError);
 
-	Bureaucrat *highGrade = new Bureaucrat();
-	highGrade->setGrade(1);
+	try {
+		new Bureaucrat(0);
+	} catch (std::exception &e)
+	{
+		std::cout << e.what() << std::endl;
+	}
 
+	Bureaucrat *highGradeDecrementError = new Bureaucrat(1);
 	try
 	{
-		highGrade->decrementGrade();
+		highGradeDecrementError->decrementGrade();
 	}
 	catch (std::exception &e)
 	{
 		std::cout << e.what() << std::endl;
 	}
-	delete(highGrade);
+	delete(highGradeDecrementError);
 	return (0);
 }

@@ -3,7 +3,6 @@
 
 #include <iostream>
 #include <string>
-#include <cstdlib>
 #include "AForm.hpp"
 
 class Bureaucrat;

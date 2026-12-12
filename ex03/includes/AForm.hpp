@@ -4,15 +4,16 @@
 # include <iostream>
 # include <string>
 
-enum				Type
-{
-	PPF = 0,
-	RRF,
-	SCF,
-	TYPE_COUNT
-};
+// enum				Type
+// {
+// 	NOT_EXIST = -1,
+// 	PPF,
+// 	RRF,
+// 	SCF,
+// 	TYPE_COUNT
+// };
 
-class				Bureaucrat;
+class		Bureaucrat;
 
 class AForm
 {
@@ -28,7 +29,6 @@ class AForm
 	int getGradeRequiredToSign() const;
 	int getGradeRequiredToExecute() const;
 	bool getIsSigned() const;
-	
 
 	void setName(std::string &target);
 	void setGradeRequiredToSign(int grade);
@@ -59,8 +59,17 @@ class AForm
 		~GradeTooLowException() throw();
 		const char *what() const throw();
 	};
+
+	enum	Type
+	{
+		NOT_EXIST = -1,
+		PPF,
+		RRF,
+		SCF,
+		TYPE_COUNT
+	};
 };
 
-Type getTypeFromString(const std::string &str);
+AForm::Type		getTypeFromString(const std::string &str);
 
 #endif

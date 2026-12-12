@@ -76,14 +76,13 @@ void AForm::setIsSigned(bool isSigned)
 	_isSigned = isSigned;
 }
 
-Type getTypeFromString(const std::string &str)
+AForm::Type getTypeFromString(const std::string &str)
 {
 	std::string types[] = {"presidential pardon", "robotomy request", "shrubbery creation"};
-	Type t;
-	for (size_t i = 0; i < TYPE_COUNT; i++)
+	for (size_t i = 0; i < AForm::TYPE_COUNT; i++)
 	{
 		if (types[i] == str)
-			t = static_cast<Type>(i);
+			return static_cast<AForm::Type>(i);
 	}
-	return t;
+	return AForm::NOT_EXIST;
 }

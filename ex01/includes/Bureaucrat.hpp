@@ -13,11 +13,10 @@ class Bureaucrat {
 		const std::string _name;
 		int _grade;
 	public:
-		Bureaucrat();
+		Bureaucrat(int grade);
 		~Bureaucrat(); 
 		std::string const & getName() const;
 		int getGrade() const;
-		void setGrade(int grade);
 		void incrementGrade();
 		void decrementGrade();
 		void signForm(Form &form);

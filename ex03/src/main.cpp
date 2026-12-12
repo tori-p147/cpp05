@@ -14,5 +14,7 @@ int	main(void)
 	delete(rrf);
 	AForm *scf = someRandomIntern.makeForm("shrubbery creation", "Bender");
 	delete(scf);
+	
+	someRandomIntern.makeForm("undefined", "Bender");
 	return (0);
 }
