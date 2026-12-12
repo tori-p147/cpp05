@@ -1,4 +1,5 @@
 #include "Bureaucrat.hpp"
+#include "AForm.hpp"
 
 Bureaucrat::Bureaucrat(int grade) : _name("Nikolay"), _grade(grade)
 {
@@ -78,3 +79,9 @@ const char *Bureaucrat::GradeTooLowException::what() const throw()
 {
 	return _msg.c_str();
 }
+
+void Bureaucrat::executeForm(AForm const & form) const
+{
+	std::cout << this->_name << " executed " << form.getName();
+}
+

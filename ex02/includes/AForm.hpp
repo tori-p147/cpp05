@@ -13,7 +13,7 @@ class AForm {
 		int _gradeRequiredToSign;
 		int _gradeRequiredToExecute;
 		
-	protected:
+	public:
 		virtual ~AForm();
 		std::string const & getName() const;
 		int getGradeRequiredToSign() const;

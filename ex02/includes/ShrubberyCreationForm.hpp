@@ -1,9 +1,7 @@
 #ifndef SCF_HPP
 #define SCF_HPP
 
-#include <memory>
 #include <fstream>
-#include <cstdio>
 #include <iostream>
 #include <string>
 #include "AForm.hpp"

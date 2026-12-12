@@ -13,6 +13,9 @@ int	main(void)
 	ShrubberyCreationForm *scfSuccess = new ShrubberyCreationForm(target);
 	scfSuccess->beSigned(*gardenerSuccess);
 	scfSuccess->execute(*gardenerSuccess);
+	gardenerSuccess->executeForm(*scfSuccess);
+	delete(gardenerSuccess);
+	delete(scfSuccess);
 
 	std::cout << "\n---- Test2: ShrubberyCreationForm SIGN FAIL ---\n" << std::endl;
 
@@ -24,6 +27,8 @@ int	main(void)
 	} catch (std::exception &e) {
 		std::cout << e.what() << std::endl;
 	}
+	delete(gardenerFail);
+	delete(scfFailSign);
 
 	std::cout << "\n---- Test3: ShrubberyCreationForm EXECUTE FAIL ---\n" << std::endl;
 
@@ -36,6 +41,8 @@ int	main(void)
 	} catch (std::exception &e) {
 		std::cout << e.what() << std::endl;
 	}
+	delete(gardenerFailExecute);
+	delete(scfFailExecute);
 	
 	std::cout << "\n---- Test4: RobotomyRequestForm RANDOM ---\n" << std::endl;
 
@@ -50,6 +57,8 @@ int	main(void)
 		robotomies[i] = new RobotomyRequestForm(target4);
 		robotomies[i]->beSigned(*testRobotomy[i]);
 		robotomies[i]->execute(*testRobotomy[i]);
+		delete(robotomies[i]);
+		delete(testRobotomy[i]);
 	}
 
 	std::cout << "\n---- Test5: RobotomyRequestForm SIGN FAIL ---\n" << std::endl;
@@ -72,6 +81,8 @@ int	main(void)
 	} catch (std::exception &e) {
 		std::cout << e.what() << std::endl;
 	}
+	delete(testRobotomyFail);
+	delete(form1H76Fail);
 
 	std::cout << "\n---- Test7: PresidentialPardonForm SUCCESS---\n" << std::endl;
 
@@ -99,6 +110,7 @@ int	main(void)
 	} catch (std::exception &e) {
 		std::cout << e.what() << std::endl;
 	}
-
+	delete(last);
+	delete(PPF);
 	return (0);
 }

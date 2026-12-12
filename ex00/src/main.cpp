@@ -13,6 +13,7 @@ int	main(void)
 	{
 		std::cout << e.what() << std::endl;
 	}
+	delete(lowGrade);
 
 	Bureaucrat *highGrade = new Bureaucrat();
 	highGrade->setGrade(1);
@@ -25,5 +26,6 @@ int	main(void)
 	{
 		std::cout << e.what() << std::endl;
 	}
+	delete(highGrade);
 	return (0);
 }
